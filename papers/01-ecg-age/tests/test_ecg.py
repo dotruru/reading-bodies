@@ -21,3 +21,16 @@ def test_detects_every_beat():
 def test_heart_rate_from_synthetic():
     for bpm in (50, 72, 110):
         assert abs(heart_rate(synthetic_ecg(bpm), 400) - bpm) < 1.0
+
+
+def test_limb_leads_from_i_and_ii():
+    from questions.ecg import limb_leads_from_i_ii
+    # three electrode potentials: right arm, left arm, left leg
+    rng = np.random.default_rng(0)
+    ra, la, ll = rng.standard_normal((3, 50))
+    I, II, III = la - ra, ll - ra, ll - la
+    out = limb_leads_from_i_ii(I, II)
+    assert np.allclose(out["III"], III)
+    assert np.allclose(out["aVR"], ra - (la + ll) / 2)
+    assert np.allclose(out["aVL"], la - (ra + ll) / 2)
+    assert np.allclose(out["aVF"], ll - (ra + la) / 2)

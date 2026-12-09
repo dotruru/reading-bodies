@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 START, END = "<!-- index:start -->", "<!-- index:end -->"
+ASTART, AEND = "<!-- abstracts:start -->", "<!-- abstracts:end -->"
 
 
 def _fmt(x) -> str:
@@ -32,11 +33,25 @@ def build_index(root: Path) -> str:
     return "\n".join(rows) + "\n"
 
 
+def build_abstracts(root: Path) -> str:
+    """One heading and short abstract per paper, linking to the paper's own README."""
+    parts = []
+    for res in sorted(Path(root).glob("papers/*/results.json")):
+        folder = res.parent
+        if (folder / "FAILED.md").exists():
+            continue
+        r = json.loads(res.read_text())
+        parts.append(f"### [{r['title']}](papers/{folder.name}/)\n\n{r.get('abstract', '').strip()}".rstrip())
+    return "\n\n".join(parts) + "\n"
+
+
 def write_index(root: Path) -> None:
     readme = Path(root) / "README.md"
     text = readme.read_text()
-    block = f"{START}\n{build_index(root)}{END}"
-    readme.write_text(re.sub(rf"{START}.*?{END}", block, text, flags=re.S))
+    text = re.sub(rf"{START}.*?{END}", lambda _: f"{START}\n{build_index(root)}{END}", text, flags=re.S)
+    if ASTART in text:
+        text = re.sub(rf"{ASTART}.*?{AEND}", lambda _: f"{ASTART}\n{build_abstracts(root)}{AEND}", text, flags=re.S)
+    readme.write_text(text)
 
 
 if __name__ == "__main__":

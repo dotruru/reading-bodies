@@ -52,6 +52,7 @@ uv run python -m questions.q1_heart_rate
 uv run python -m questions.q2_beat_shape
 uv run python -m questions.q3_lead_dropout
 uv run python -m questions.q45_age_gap
+uv run python -m questions.q6_watch_leads
 ```
 
 data: [weights](https://zenodo.org/records/4892365) · [sami-trop](https://zenodo.org/records/4905618) · [code-15%](https://zenodo.org/records/4916206), all cc-by-4.0. `resnet.py` is the authors' model, copied unchanged under their mit licence.
@@ -109,6 +110,27 @@ in code-15% (233k people), 4.5% of the "ecg reads younger" group died against 3.
 **my answer:** because the network pulls everyone's guess toward the middle age.
 
 **why that's enough:** the pull is small on average (real 75-year-olds get a median guess of 72, real 25-year-olds 30), but the guesses spread about 10 years either way. a 75-year-old only needs a guess under 67 to land in "younger", while a 25-year-old would need one under 17, which almost never happens. so old people pile into "younger" and young people into "older", and old people die more. comparing each person only with others of the same age and sex (the cox model) undoes this: older-looking heart 1.77×, younger-looking 0.79×.
+
+### can a watch do it?
+
+**my guess:** a watch can still read it if it records the core leads, like lead i and lead ii.
+
+**what the data says:** mostly yes, if you do the maths first. the network was given only what a watch could record, with every other lead blank:
+
+| what the network gets | age error | risk if the ecg reads 8+ y older |
+|---|---|---|
+| all 12 leads | 9.96 y | 2.38× (1.51–3.74) |
+| only lead i, a normal watch ecg | 18.16 y | no signal (0.99×) |
+| leads i + ii, the rest blank | 16.07 y | only 88 people flagged, too few to trust |
+| i + ii + the 4 limb leads computed from them | 10.03 y | 2.09× (1.20–3.66) |
+| the 6 real limb leads | 10.03 y | 2.10× (1.20–3.66) |
+| only the 6 chest leads | 13.88 y | 1.63× (1.01–2.64) |
+
+![which leads keep the signal](figures/q6_watch_leads.png)
+
+handing the network i and ii with the rest blank fails, because it never saw blank leads while training. computing iii, avr, avl and avf from i and ii first gives exactly the numbers of the real limb leads, and keeps most of the risk signal. a watch can record lead i on the wrist and lead ii by touching the watch to the leg or belly ([pubmed](https://pubmed.ncbi.nlm.nih.gov/31658713/)).
+
+**what's not tested:** the two leads have to come from the same heartbeats, and a watch records them one after the other, so the beats would need lining up first. watch electrodes are noisier than hospital ones. and this is one cohort of chagas patients with 104 deaths, so the intervals are wide.
 
 ## aru's layer
 

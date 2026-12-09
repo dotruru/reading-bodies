@@ -38,3 +38,9 @@ def save_answer(key: str, value: dict) -> None:
     data = json.loads(ANSWERS.read_text()) if ANSWERS.exists() else {}
     data[key] = value
     ANSWERS.write_text(json.dumps(data, indent=2) + "\n")
+
+
+def limb_leads_from_i_ii(I: np.ndarray, II: np.ndarray) -> dict[str, np.ndarray]:
+    """The other four limb leads from leads I and II (Einthoven and Goldberger).
+    Only valid when I and II come from the same heartbeats, recorded at the same time."""
+    return {"III": II - I, "aVR": -(I + II) / 2, "aVL": I - II / 2, "aVF": II - I / 2}

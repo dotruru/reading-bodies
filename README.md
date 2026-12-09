@@ -10,6 +10,14 @@ reproduced with claude code as my pair.
 | [01-ecg-age](papers/01-ecg-age/) | ribeiro (ufmg) · schön (uppsala) | ECG | sami-trop mae (years) | 10.04 | 9.96 | reproduced · dissected |
 <!-- index:end -->
 
+## the papers
+
+<!-- abstracts:start -->
+### [Deep neural network-estimated electrocardiographic age as a mortality predictor](papers/01-ecg-age/)
+
+a neural network reads your age from a 10-second hospital ecg. when it guesses 8+ years too old, your risk of dying goes up about 2×. i reproduced it within the paper's intervals, found 426 empty ecgs in the public data, then asked whether a watch could do the same: with leads i and ii and textbook lead maths, it keeps most of the signal.
+<!-- abstracts:end -->
+
 ## how each folder works
 
 every paper lives in `papers/NN-name/` and runs on its own:

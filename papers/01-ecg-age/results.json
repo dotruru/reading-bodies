@@ -124,11 +124,12 @@
     "code-15%_deaths": 8318
   },
   "dissected": "2026-12-09",
+  "abstract": "a neural network reads your age from a 10-second hospital ecg. when it guesses 8+ years too old, your risk of dying goes up about 2\u00d7. i reproduced it within the paper's intervals, found 426 empty ecgs in the public data, then asked whether a watch could do the same: with leads i and ii and textbook lead maths, it keeps most of the signal.",
   "scoped": false,
   "variant": "released weights; sami-trop re-inferred, code-15% from the authors' predictions",
   "device": "mps",
   "seed": 0,
-  "runtime_minutes": 0.3,
+  "runtime_minutes": 0.4,
   "data": [
     {
       "name": "weights (Lima et al.)",

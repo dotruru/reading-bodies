@@ -116,3 +116,19 @@ def test_build_index_marks_dissected(tmp_path):
     p.mkdir(parents=True)
     (p / "results.json").write_text(json.dumps(good_results(slug="01-a", dissected="2026-12-09")))
     assert build_index(tmp_path).strip().splitlines()[2].endswith("| reproduced · dissected |")
+
+
+def test_build_abstracts(tmp_path):
+    from tools.build_index import build_abstracts
+    for slug, abstract in [("02-b", None), ("01-a", "a short abstract.")]:
+        p = tmp_path / "papers" / slug
+        p.mkdir(parents=True)
+        r = good_results(slug=slug, title=f"title {slug}")
+        if abstract:
+            r["abstract"] = abstract
+        (p / "results.json").write_text(json.dumps(r))
+    md = build_abstracts(tmp_path)
+    assert md.index("01-a") < md.index("02-b")
+    assert "### [title 01-a](papers/01-a/)" in md
+    assert "a short abstract." in md
+    assert "### [title 02-b](papers/02-b/)" in md

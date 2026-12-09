@@ -204,6 +204,10 @@ def main() -> None:
         "cohort_sizes": {"sami-trop": int(len(st)), "sami-trop_deaths": int(st_surv.event.sum()),
                          "code-15%": int(len(cohort)), "code-15%_deaths": int(c_surv.event.sum())},
         "dissected": "2026-12-09",
+        "abstract": ("a neural network reads your age from a 10-second hospital ecg. when it guesses 8+ years too old, "
+                     "your risk of dying goes up about 2×. i reproduced it within the paper's intervals, found 426 empty "
+                     "ecgs in the public data, then asked whether a watch could do the same: with leads i and ii and "
+                     "textbook lead maths, it keeps most of the signal."),
         "scoped": False, "variant": "released weights; sami-trop re-inferred, code-15% from the authors' predictions",
         "device": str(device), "seed": args.seed,
         "runtime_minutes": round((time.time() - t0) / 60, 1),
