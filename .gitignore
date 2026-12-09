@@ -1,0 +1,15 @@
+.venv/
+data/
+local/
+*.wav
+*.mp3
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.zip
+*.hdf5
+*.h5
+__pycache__/
+.pytest_cache/
+.DS_Store
