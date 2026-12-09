@@ -203,6 +203,7 @@ def main() -> None:
                        "code-15%_mae_r_if_kept": [round(x, 2) for x in mae_and_r(everyone.nn_predicted_age, everyone.age)]},
         "cohort_sizes": {"sami-trop": int(len(st)), "sami-trop_deaths": int(st_surv.event.sum()),
                          "code-15%": int(len(cohort)), "code-15%_deaths": int(c_surv.event.sum())},
+        "dissected": "2026-12-09",
         "scoped": False, "variant": "released weights; sami-trop re-inferred, code-15% from the authors' predictions",
         "device": str(device), "seed": args.seed,
         "runtime_minutes": round((time.time() - t0) / 60, 1),

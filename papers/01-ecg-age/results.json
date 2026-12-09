@@ -123,6 +123,7 @@
     "code-15%": 233221,
     "code-15%_deaths": 8318
   },
+  "dissected": "2026-12-09",
   "scoped": false,
   "variant": "released weights; sami-trop re-inferred, code-15% from the authors' predictions",
   "device": "mps",

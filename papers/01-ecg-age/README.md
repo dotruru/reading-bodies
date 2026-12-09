@@ -45,14 +45,70 @@ not reproduced: the elsa-brasil cohort, which needs a request to its steering co
 ```
 uv run fetch.py   # ~1.2 GB from zenodo: released weights, sami-trop, code-15% csv + one part
 uv run repro.py   # ~20 s on an m-series mac (mps), writes results.json and figures/
-uv run pytest     # tests for the age-gap groups, cox model and adjusted survival
+uv run pytest     # tests for the age-gap groups, cox model, adjusted survival and r-peak detection
+
+# the questions section
+uv run python -m questions.q1_heart_rate
+uv run python -m questions.q2_beat_shape
+uv run python -m questions.q3_lead_dropout
+uv run python -m questions.q45_age_gap
 ```
 
 data: [weights](https://zenodo.org/records/4892365) · [sami-trop](https://zenodo.org/records/4905618) · [code-15%](https://zenodo.org/records/4916206), all cc-by-4.0. `resnet.py` is the authors' model, copied unchanged under their mit licence.
 
 ## questions
 
-_soon._
+questions that came up while taking this paper apart. each one: my guess first, then what the data says. everything is measured on the 1,631 sami-trop ecgs unless it says otherwise. the scripts are in `questions/` and every number is in `questions/answers.json`.
+
+### does your heart beat faster as you get older?
+
+**my guess:** yes. i had it the wrong way round, it's children whose hearts beat fast.
+
+**what the data says:** no. resting heart rate sits at 64–66 beats a minute in every age group from under 40 to over 70 (1,609 people, correlation with age 0.04). it's children whose hearts beat much faster: newborns 100–205, toddlers 80–140, settling to 60–100 by the teens ([healthdirect](https://www.healthdirect.gov.au/symptoms/resting-heart-rate)). what drops with age is your *maximum* heart rate ([pubmed](https://pubmed.ncbi.nlm.nih.gov/25389634/)). so the network isn't reading speed.
+
+![heart rate by age](figures/q1_heart_rate_by_age.png)
+
+### then what changes in the shape of a heartbeat?
+
+**my guess:** taller, because skin gets thinner with age so more signal reaches it. same speed, same direction.
+
+**what the data says:** the average beat of under-40s (solid) against people 70 and over (dashed):
+
+![average heartbeat, young vs old](figures/q2_beat_young_vs_old.png)
+
+- **height:** partly. the main spike is 19% taller in chest lead v5 and 11% taller summed over all 12 leads, but about the same in lead ii. the t wave, the reset after each beat, looks a little flatter in the average beat, but person by person that difference isn't significant.
+- **speed:** not measured precisely. by eye the beats line up in time, so if anything changes it's small.
+- **direction:** the biggest change. in lead avf, which looks up from the feet, the young average spike points strongly up (0.30) and the old one barely does (0.11). the electrical wave swings left and up with age (median −16° under 40, −23° over 70).
+
+every difference is small for any one person (correlations around 0.1), so no single feature gives your age away. these are chagas patients too, and chagas damages the heart's wiring in a way that swings it left, so some of this may be the disease getting worse with time rather than ageing.
+
+### which lead does the network need most?
+
+**my guess:** avf, since it showed the most striking difference.
+
+**what the data says:** i blanked one lead at a time and measured how much worse the age guesses got. losing lead i costs 2.4 years. losing avf costs 0.1.
+
+![which leads the network leans on](figures/q3_lead_dropout.png)
+
+the six limb leads come from only three electrodes (right arm, left arm, left leg), so avf isn't new information: avf = (ii + iii) / 2 and iii = ii − i ([einthoven's law](https://www.unm.edu/~lkravitz/EKG/einthoven.html)). in this data that holds in 98% and 96% of the ecgs. blank avf and the same swing is still inside leads i and ii.
+
+lead i is the one an apple watch records. with only lead i, the error jumps to 18 years. that isn't a fair test of a watch, because this network never saw a blanked lead while training. whether a model trained on lead i alone can read heart age is an open question.
+
+### how can a network that's bad at guessing age predict death?
+
+guessing everyone is the average age gets you within 10.58 years. the network gets 9.96. it's barely better than a blind guess, yet a heart that reads 8+ years older comes with 2.4× the risk of dying.
+
+**my answer:** because guessing that far off is a signal that something might be wrong with the heart itself.
+
+**why that works:** the network learned what a typical heart looks like at each age. when a 55-year-old's heart looks 70, the error is partly a measure of wear.
+
+### why do people with "younger" hearts die more in the raw numbers?
+
+in code-15% (233k people), 4.5% of the "ecg reads younger" group died against 3.0% of the "ecg reads older" group, the opposite of the paper. the "younger" group's median age is 65; the "older" group's is 41.
+
+**my answer:** because the network pulls everyone's guess toward the middle age.
+
+**why that's enough:** the pull is small on average (real 75-year-olds get a median guess of 72, real 25-year-olds 30), but the guesses spread about 10 years either way. a 75-year-old only needs a guess under 67 to land in "younger", while a 25-year-old would need one under 17, which almost never happens. so old people pile into "younger" and young people into "older", and old people die more. comparing each person only with others of the same age and sex (the cox model) undoes this: older-looking heart 1.77×, younger-looking 0.79×.
 
 ## aru's layer
 
