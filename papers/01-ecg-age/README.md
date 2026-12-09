@@ -95,9 +95,9 @@ the six limb leads come from only three electrodes (right arm, left arm, left le
 
 lead i is the one an apple watch records. with only lead i, the error jumps to 18 years. that isn't a fair test of a watch, because this network never saw a blanked lead while training. whether a model trained on lead i alone can read heart age is an open question.
 
-### how can a network that's bad at guessing age predict death?
+### how can a network that's bad at guessing age flag who is more likely to die?
 
-guessing everyone is the average age gets you within 10.58 years. the network gets 9.96. it's barely better than a blind guess, yet a heart that reads 8+ years older comes with 2.4× the risk of dying.
+guessing everyone is the average age gets you within 10.58 years. the network gets 9.96. it's barely better than a blind guess, yet people whose ecg reads 8+ years older were 2.4× as likely to die during follow-up, after adjusting for age and sex. that's an association in this cohort, not proof the heart's "age" causes anything.
 
 **my answer:** because guessing that far off is a signal that something might be wrong with the heart itself.
 
@@ -146,7 +146,11 @@ the paper gives everything away: code under mit, weights and the public data und
 
 **cleared ecg ai predicts one disease at a time.** anumana has clearances for weak pumping, meaning low ejection fraction, in 2023 ([k232699](https://www.accessdata.fda.gov/cdrh_docs/pdf23/K232699.pdf)), and for pulmonary hypertension ([k252360](https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252360.pdf)) and cardiac amyloidosis ([k253801](https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253801.pdf)) in 2026. eko got low ejection fraction from ecg plus heart sounds in 2024 ([k233409](https://www.accessdata.fda.gov/cdrh_docs/pdf23/K233409.pdf)). "your heart pumps weakly" is a finding a doctor can act on. "your heart looks old" isn't, yet.
 
-**the patent is narrower than its title.** mayo clinic was granted [us12539087b2](https://patents.google.com/patent/US12539087B2/en), "ecg-based age and sex estimation", in february 2026, filed 2019, active to 2041. its one independent claim needs the whole chain: a neural network estimates age and sex, the age is compared with real age, and past a threshold the ecg goes to a second model that predicts ejection fraction. a plain age-gap score isn't in that wording. that's a reading of the claim, not legal advice.
+**the patent is narrower than its title.** mayo clinic was granted [us12539087b2](https://patents.google.com/patent/US12539087B2/en), "ecg-based age and sex estimation", on 3 february 2026 (filed 2019, priority 2018). google patents lists it as active, with an adjusted expiry of 23 september 2041. it has 13 claims and only one is independent, claim 1. claim 1 doesn't stop at estimating age. it also requires generating "a prediction of a sex of the mammal", comparing the estimate with real age, and then:
+
+> "based on the estimated-chronologic age difference, determining, by the processor, whether to invoke a second ECG-based estimation process using the ECG of the mammal based on a pre-defined threshold, wherein the second ECG-based estimation process includes providing data representing the ECG of the mammal to a model that is trained to predict a second attribute of the mammal ... comprising a cardiac ejection fraction of the mammal."
+
+so a plain age-gap score, with no sex prediction and no ejection-fraction step, doesn't match that wording. this is my reading of the claim text as of december 2026, not legal advice. what a claim covers is decided by patent lawyers and courts.
 
 **mayo already tried it on apple watches.** a 1,000-person study from 2021–22 adapted 12-lead age networks to watch ecgs ([nct05450809](https://clinicaltrials.gov/study/NCT05450809)). i couldn't find published age results. the same group showed watch ecgs can flag low ejection fraction (auc 0.885, [nature medicine 2022](https://doi.org/10.1038/s41591-022-02053-1)).
 

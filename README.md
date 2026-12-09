@@ -15,7 +15,7 @@ reproduced with claude code as my pair.
 <!-- abstracts:start -->
 ### [Deep neural network-estimated electrocardiographic age as a mortality predictor](papers/01-ecg-age/)
 
-a neural network reads your age from a 10-second hospital ecg. when it guesses 8+ years too old, your risk of dying goes up about 2×. i reproduced it within the paper's intervals, found 426 empty ecgs in the public data, then asked whether a watch could do the same: with leads i and ii and textbook lead maths, it keeps most of the signal.
+a neural network reads your age from a 10-second hospital ecg. people whose ecg it reads 8+ years too old were about twice as likely to die during follow-up. i reproduced it within the paper's intervals, found 426 empty ecgs in the public data, then asked whether a watch could do the same: with leads i and ii and textbook lead maths, it keeps most of the signal.
 <!-- abstracts:end -->
 
 ## how each folder works
