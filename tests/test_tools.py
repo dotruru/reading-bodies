@@ -93,3 +93,26 @@ def test_build_index_table(tmp_path):
     assert "02-a" in lines[2] and "03-b" in lines[3]
     assert lines[2].endswith("| reproduced |")
     assert lines[3].endswith("| reproduced (scoped) |")
+
+
+def test_dissected_paper_may_fill_questions(paper):
+    r = good_results(dissected="2026-12-09")
+    (paper / "results.json").write_text(json.dumps(r))
+    readme = paper / "README.md"
+    readme.write_text(readme.read_text().replace(f"## questions\n\n{PLACEHOLDER}", "## questions\n\n### why?\n\nbecause."))
+    assert check_paper(paper) == []
+
+
+def test_layer_stays_placeholder_even_when_dissected(paper):
+    r = good_results(dissected="2026-12-09")
+    (paper / "results.json").write_text(json.dumps(r))
+    readme = paper / "README.md"
+    readme.write_text(readme.read_text().replace(f"## aru's layer\n\n{PLACEHOLDER}", "## aru's layer\n\nsomething"))
+    assert any("aru's layer" in p for p in check_paper(paper))
+
+
+def test_build_index_marks_dissected(tmp_path):
+    p = tmp_path / "papers" / "01-a"
+    p.mkdir(parents=True)
+    (p / "results.json").write_text(json.dumps(good_results(slug="01-a", dissected="2026-12-09")))
+    assert build_index(tmp_path).strip().splitlines()[2].endswith("| reproduced · dissected |")

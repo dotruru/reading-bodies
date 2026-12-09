@@ -13,6 +13,9 @@ PLACEHOLDER = "_soon._"
 SECTIONS = ["what they found", "what i reproduced", "their number vs mine",
             "gaps", "how to run", "questions", "aru's layer"]
 PLACEHOLDER_ONLY = ["questions", "aru's layer"]
+# "questions" may hold text once results.json records the date aru dissected the paper.
+# "aru's layer" stays a placeholder until results.json records "layer" (the date aru wrote it).
+UNLOCKED_BY = {"questions": "dissected", "aru's layer": "layer"}
 FORBIDDEN_EXT = {".wav", ".mp3", ".flac", ".ckpt", ".pt", ".pth", ".safetensors",
                  ".hdf5", ".h5", ".edf", ".zip"}
 FORBIDDEN_DIRS = {"data", "local"}
@@ -26,6 +29,13 @@ def _files(folder: Path) -> list[Path]:
     return [Path(line) for line in out.splitlines() if line]
 
 
+def _results(folder: Path) -> dict:
+    try:
+        return json.loads((folder / "results.json").read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
 def _check_readme(folder: Path) -> list[str]:
     readme = folder / "README.md"
     if not readme.exists():
@@ -35,7 +45,10 @@ def _check_readme(folder: Path) -> list[str]:
     problems = [f"README: section '## {s}' missing" for s in SECTIONS if s not in heads]
     if not problems and [h for h in heads if h in SECTIONS] != SECTIONS:
         problems.append("README: sections out of order")
+    unlocked = {s for s, key in UNLOCKED_BY.items() if _results(folder).get(key)}
     for s in PLACEHOLDER_ONLY:
+        if s in unlocked:
+            continue
         m = re.search(rf"^## {re.escape(s)}\s*$(.*?)(?=^## |\Z)", text, flags=re.M | re.S)
         if m and m.group(1).strip() != PLACEHOLDER:
             problems.append(f"README: '## {s}' must hold only {PLACEHOLDER} until aru writes it")

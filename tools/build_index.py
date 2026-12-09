@@ -25,6 +25,8 @@ def build_index(root: Path) -> str:
         r = json.loads(res.read_text())
         head = r["rows"][0]
         status = "reproduced (scoped)" if r.get("scoped") else "reproduced"
+        if r.get("dissected"):
+            status += " · dissected"
         rows.append(f"| [{r['slug']}](papers/{folder.name}/) | {r['lab']} | {r['signal']} | "
                     f"{head['name']} | {_fmt(head['paper'])} | {_fmt(head['ours'])} | {status} |")
     return "\n".join(rows) + "\n"
