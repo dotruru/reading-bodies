@@ -134,4 +134,22 @@ handing the network i and ii with the rest blank fails, because it never saw bla
 
 ## aru's layer
 
-_soon._
+### what this paper means outside the lab
+
+the paper gives everything away: code under mit, weights and the public data under cc-by. so who is selling this, and what's stopping them?
+
+**no watch is allowed to tell you your heart's age yet.** every consumer watch ecg the fda has cleared is cleared for one job: a single lead, checked for atrial fibrillation. apple in 2018 ([den180044](https://www.accessdata.fda.gov/cdrh_docs/pdf18/DEN180044.pdf)), samsung ([k201168](https://www.accessdata.fda.gov/cdrh_docs/pdf20/K201168.pdf)) and fitbit ([k200948](https://www.accessdata.fda.gov/cdrh_docs/pdf20/K200948.pdf)) in 2020, withings in 2025 ([k240795](https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240795.pdf)). apple's "health age" from september 2026 is built from vo2 max, resting heart rate, sleep and hrv, not the ecg ([apple](https://apple.com/newsroom/2026/09/apple-advances-health-and-fitness-capabilities-using-apple-intelligence/)).
+
+**the two-lead trick from question 6 is already a cleared device.** alivecor's kardiamobile 6l records lead i and lead ii at the same time and derives iii, avr, avl and avf, the exact maths used above. the fda cleared it in 2019 ([k183319](https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183319.pdf), [k210753](https://www.accessdata.fda.gov/cdrh_docs/pdf21/K210753.pdf)). recording both leads at once solves the "same heartbeats" problem a watch has. i couldn't find anyone running an age model on it.
+
+**rebuilding twelve leads from fewer is the frontier.** heartbeam was cleared in december 2025 for a 12-lead ecg synthesised from 3 leads, but only for reading certain arrhythmias by hand, and it is "not intended to replace a standard 12-l ecg" ([k250258](https://www.accessdata.fda.gov/cdrh_docs/pdf25/K250258.pdf)). alivecor's kardia 12l takes 8 leads from 5 electrodes and is sold to clinicians ([alivecor](https://alivecor.com/press/press_release/alivecor-announces-fda-clearance-new-cardiac-determinations-kardia-12l-ecg-system)).
+
+**cleared ecg ai predicts one disease at a time.** anumana has clearances for weak pumping, meaning low ejection fraction, in 2023 ([k232699](https://www.accessdata.fda.gov/cdrh_docs/pdf23/K232699.pdf)), and for pulmonary hypertension ([k252360](https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252360.pdf)) and cardiac amyloidosis ([k253801](https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253801.pdf)) in 2026. eko got low ejection fraction from ecg plus heart sounds in 2024 ([k233409](https://www.accessdata.fda.gov/cdrh_docs/pdf23/K233409.pdf)). "your heart pumps weakly" is a finding a doctor can act on. "your heart looks old" isn't, yet.
+
+**the patent is narrower than its title.** mayo clinic was granted [us12539087b2](https://patents.google.com/patent/US12539087B2/en), "ecg-based age and sex estimation", in february 2026, filed 2019, active to 2041. its one independent claim needs the whole chain: a neural network estimates age and sex, the age is compared with real age, and past a threshold the ecg goes to a second model that predicts ejection fraction. a plain age-gap score isn't in that wording. that's a reading of the claim, not legal advice.
+
+**mayo already tried it on apple watches.** a 1,000-person study from 2021–22 adapted 12-lead age networks to watch ecgs ([nct05450809](https://clinicaltrials.gov/study/NCT05450809)). i couldn't find published age results. the same group showed watch ecgs can flag low ejection fraction (auc 0.885, [nature medicine 2022](https://doi.org/10.1038/s41591-022-02053-1)).
+
+**the data is the moat, not the model.** the released weights and the 15% public sample can be used commercially with credit. the full code dataset, over 2 million ecgs, is "restricted to non-commercial research purposes" ([the paper's data statement](https://pmc.ncbi.nlm.nih.gov/articles/PMC8387361/)). anyone can ship this network. nobody can retrain it on the full data for a product.
+
+**the open gap:** two simultaneous leads keep most of the death-risk signal here, cleared hardware already records two simultaneous leads, and nobody sells heart age. what's missing is a study on real two-lead consumer recordings with deaths as the outcome.
