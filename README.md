@@ -5,6 +5,9 @@ biosignal papers, reproduced. one folder per paper: what they found, their numbe
 reproduced with claude code as my pair.
 
 <!-- index:start -->
+| paper | lab | signal | target | theirs | mine | status |
+|---|---|---|---|---|---|---|
+| [01-ecg-age](papers/01-ecg-age/) | ribeiro (ufmg) · schön (uppsala) | ECG | sami-trop mae (years) | 10.04 | 9.96 | reproduced |
 <!-- index:end -->
 
 ## how each folder works

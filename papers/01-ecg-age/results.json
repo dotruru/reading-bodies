@@ -1,0 +1,148 @@
+{
+  "slug": "01-ecg-age",
+  "title": "Deep neural network-estimated electrocardiographic age as a mortality predictor",
+  "venue": "Nature Communications",
+  "year": 2021,
+  "url": "https://doi.org/10.1038/s41467-021-25351-7",
+  "lab": "ribeiro (ufmg) \u00b7 sch\u00f6n (uppsala)",
+  "signal": "ECG",
+  "target": "Fig. 1, Fig. 2, Table 2",
+  "rows": [
+    {
+      "name": "sami-trop mae (years)",
+      "metric": "mae_years",
+      "paper": 10.04,
+      "ours": 9.96,
+      "subset": null
+    },
+    {
+      "name": "sami-trop pearson r",
+      "metric": "pearson_r",
+      "paper": 0.59,
+      "ours": 0.6,
+      "subset": null
+    },
+    {
+      "name": "sami-trop hazard ratio, ecg-age > age+8",
+      "metric": "hazard_ratio",
+      "paper": 2.42,
+      "ours": 2.38,
+      "paper_ci": [
+        1.53,
+        3.83
+      ],
+      "ours_ci": [
+        1.51,
+        3.74
+      ],
+      "subset": null
+    },
+    {
+      "name": "sami-trop hazard ratio, ecg-age < age-8",
+      "metric": "hazard_ratio",
+      "paper": 0.89,
+      "ours": 0.95,
+      "paper_ci": [
+        0.52,
+        1.54
+      ],
+      "ours_ci": [
+        0.55,
+        1.64
+      ],
+      "subset": null
+    },
+    {
+      "name": "code-15% mae (years)",
+      "metric": "mae_years",
+      "paper": 8.38,
+      "ours": 8.43,
+      "subset": null
+    },
+    {
+      "name": "code-15% pearson r",
+      "metric": "pearson_r",
+      "paper": 0.84,
+      "ours": 0.84,
+      "subset": null
+    },
+    {
+      "name": "code-15% hazard ratio, ecg-age > age+8",
+      "metric": "hazard_ratio",
+      "paper": 1.79,
+      "ours": 1.77,
+      "paper_ci": [
+        1.69,
+        1.9
+      ],
+      "ours_ci": [
+        1.67,
+        1.88
+      ],
+      "subset": null
+    },
+    {
+      "name": "code-15% hazard ratio, ecg-age < age-8",
+      "metric": "hazard_ratio",
+      "paper": 0.78,
+      "ours": 0.79,
+      "paper_ci": [
+        0.74,
+        0.83
+      ],
+      "ours_ci": [
+        0.74,
+        0.83
+      ],
+      "subset": null
+    }
+  ],
+  "inference_check": {
+    "sami-trop_mean_abs_diff_years_vs_authors": 0.0001,
+    "code-15%_part": "exams_part17.hdf5",
+    "code-15%_n_exams": 5779,
+    "code-15%_mean_abs_diff_years_vs_authors": 0.0001
+  },
+  "empty_ecgs": {
+    "rule": "nn_predicted_age == 31.876",
+    "n_dropped": 426,
+    "rule_matches_all_zero_traces_in_part17": true,
+    "n_all_zero_in_part17": 8,
+    "code-15%_hr_if_kept": {
+      "older": 1.77,
+      "younger": 0.79
+    },
+    "code-15%_mae_r_if_kept": [
+      8.45,
+      0.84
+    ]
+  },
+  "cohort_sizes": {
+    "sami-trop": 1631,
+    "sami-trop_deaths": 104,
+    "code-15%": 233221,
+    "code-15%_deaths": 8318
+  },
+  "scoped": false,
+  "variant": "released weights; sami-trop re-inferred, code-15% from the authors' predictions",
+  "device": "mps",
+  "seed": 0,
+  "runtime_minutes": 0.3,
+  "data": [
+    {
+      "name": "weights (Lima et al.)",
+      "url": "https://zenodo.org/records/4892365",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "name": "SaMi-Trop",
+      "url": "https://zenodo.org/records/4905618",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "name": "CODE-15%",
+      "url": "https://zenodo.org/records/4916206",
+      "licence": "CC-BY-4.0"
+    }
+  ]
+}
