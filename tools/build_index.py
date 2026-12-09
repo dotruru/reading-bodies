@@ -17,8 +17,8 @@ def _fmt(x) -> str:
 
 
 def build_index(root: Path) -> str:
-    rows = ["| paper | lab | signal | target | theirs | mine | status |",
-            "|---|---|---|---|---|---|---|"]
+    rows = ["| paper | lab | signal | target | theirs | mine | in real life | status |",
+            "|---|---|---|---|---|---|---|---|"]
     for res in sorted(Path(root).glob("papers/*/results.json")):
         folder = res.parent
         if (folder / "FAILED.md").exists():
@@ -29,7 +29,8 @@ def build_index(root: Path) -> str:
         if r.get("dissected"):
             status += " · dissected"
         rows.append(f"| [{r['slug']}](papers/{folder.name}/) | {r['lab']} | {r['signal']} | "
-                    f"{head['name']} | {_fmt(head['paper'])} | {_fmt(head['ours'])} | {status} |")
+                    f"{head['name']} | {_fmt(head['paper'])} | {_fmt(head['ours'])} | "
+                    f"{r.get('outside_lab') or '—'} | {status} |")
     return "\n".join(rows) + "\n"
 
 

@@ -1,13 +1,13 @@
 # reading bodies
 
-biosignal papers, reproduced. one folder per paper: what they found, their number next to mine, what didn't match, and a layer of my own on top.
+i rebuild biosignal papers from their public data. each folder has what they found, my numbers next to theirs, where it didn't match, the questions i asked along the way, and what it would take to use it in real life: which devices could do it, who owns the patents, who's allowed to sell it.
 
 reproduced with claude code as my pair.
 
 <!-- index:start -->
-| paper | lab | signal | target | theirs | mine | status |
-|---|---|---|---|---|---|---|
-| [01-ecg-age](papers/01-ecg-age/) | ribeiro (ufmg) · schön (uppsala) | ECG | sami-trop mae (years) | 10.04 | 9.96 | reproduced · dissected |
+| paper | lab | signal | target | theirs | mine | in real life | status |
+|---|---|---|---|---|---|---|---|
+| [01-ecg-age](papers/01-ecg-age/) | ribeiro (ufmg) · schön (uppsala) | ECG | sami-trop mae (years) | 10.04 | 9.96 | no watch is allowed to do it yet. mayo's patent covers less than its title suggests | reproduced · dissected |
 <!-- index:end -->
 
 ## the papers
@@ -15,7 +15,7 @@ reproduced with claude code as my pair.
 <!-- abstracts:start -->
 ### [Deep neural network-estimated electrocardiographic age as a mortality predictor](papers/01-ecg-age/)
 
-a neural network reads your age from a 10-second hospital ecg. people whose ecg it reads 8+ years too old were about twice as likely to die during follow-up. i reproduced it within the paper's intervals, found 426 empty ecgs in the public data, then asked whether a watch could do the same: with leads i and ii and textbook lead maths, it keeps most of the signal.
+a neural network can guess your age from 10 seconds of a hospital ecg. people it guessed 8+ years too old were about twice as likely to die over the next few years. i got the same results as the paper, found 426 blank ecgs hiding in the public data, then tested what a watch could record: one lead isn't enough, but two leads recorded together keep most of the signal. in real life: no watch is allowed to do this yet, a device that records two leads is already on sale, and mayo's patent on ecg age covers less than its title suggests.
 <!-- abstracts:end -->
 
 ## how each folder works

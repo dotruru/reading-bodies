@@ -89,7 +89,7 @@ def test_build_index_table(tmp_path):
         (p / "results.json").write_text(json.dumps(good_results(slug=slug, scoped=scoped)))
     table = build_index(tmp_path)
     lines = table.strip().splitlines()
-    assert lines[0] == "| paper | lab | signal | target | theirs | mine | status |"
+    assert lines[0] == "| paper | lab | signal | target | theirs | mine | in real life | status |"
     assert "02-a" in lines[2] and "03-b" in lines[3]
     assert lines[2].endswith("| reproduced |")
     assert lines[3].endswith("| reproduced (scoped) |")
@@ -132,3 +132,17 @@ def test_build_abstracts(tmp_path):
     assert "### [title 01-a](papers/01-a/)" in md
     assert "a short abstract." in md
     assert "### [title 02-b](papers/02-b/)" in md
+
+
+def test_build_index_outside_lab_column(tmp_path):
+    p = tmp_path / "papers" / "01-a"
+    p.mkdir(parents=True)
+    r = good_results(slug="01-a")
+    r["outside_lab"] = "no watch cleared for it"
+    (p / "results.json").write_text(json.dumps(r))
+    q = tmp_path / "papers" / "02-b"
+    q.mkdir(parents=True)
+    (q / "results.json").write_text(json.dumps(good_results(slug="02-b")))
+    lines = build_index(tmp_path).strip().splitlines()
+    assert "| no watch cleared for it | reproduced |" in lines[2]
+    assert "| — | reproduced |" in lines[3]
